@@ -134,6 +134,7 @@ def _get_client(provider_key: str) -> OpenAI:
             api_key=cfg["api_key"],
             base_url=cfg["base_url"],
             timeout=12.0,
+            max_retries=0,  # failover and hedging live in this module; the SDK must not sleep through a 429
         )
     return _clients[provider_key]
 

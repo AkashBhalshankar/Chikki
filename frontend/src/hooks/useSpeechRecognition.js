@@ -7,6 +7,9 @@ import { inputLevel } from "../voiceLevel.js";
 
 const SERVER_STT = import.meta.env.VITE_SERVER_STT !== "false";
 const MIN_AUDIO_BYTES = 1500;
+// Phones cannot share the microphone between the browser recogniser and a second recording, so there the recogniser
+// goes first and the parallel server-side recording is skipped (it is still used when the recogniser is missing).
+const PHONE = typeof navigator !== "undefined" && /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || "");
 const BARGE_IN = import.meta.env.VITE_BARGE_IN !== "false";
 
 export function useSpeechRecognition({
@@ -49,6 +52,7 @@ export function useSpeechRecognition({
   const startRecorder = useCallback(async () => {
     const state = recorderRef.current;
     if (!SERVER_STT || state.broken || state.recorder || typeof MediaRecorder === "undefined") return;
+    if (PHONE && (window.SpeechRecognition || window.webkitSpeechRecognition)) return;
     try {
       if (!state.stream || state.stream.getTracks().every((t) => t.readyState === "ended")) {
         state.stream = await navigator.mediaDevices.getUserMedia({

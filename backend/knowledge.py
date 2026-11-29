@@ -144,7 +144,7 @@ class Embedder:
             if self._client is None:
                 from openai import OpenAI
 
-                self._client = OpenAI(api_key=self.api_key, base_url="https://integrate.api.nvidia.com/v1")
+                self._client = OpenAI(api_key=self.api_key, base_url="https://integrate.api.nvidia.com/v1", max_retries=0)
             response = self._client.embeddings.create(
                 model=self.model,
                 input=texts,
