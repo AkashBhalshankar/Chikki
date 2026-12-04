@@ -53,6 +53,42 @@ KINDS = {
             "hi-IN": ["मैं बहुत अच्छी हूँ, पूछने के लिए धन्यवाद! आप कैसे हैं? आकाश के बारे में कुछ भी पूछिए।"],
         },
     ),
+    "who_are_you": (
+        _pattern(r"who are you|who are u|who r u|what are you|what is your name|what'?s your name|your name|are you (?:a )?(?:bot|robot|ai|real|human)|are you chikki|tum kaun ho|aap kaun hain|nuvvu evaru|meeru evaru"),
+        "happy",
+        {
+            "en-IN": [
+                "I'm Chikki, Akash's AI assistant. I'm not a person, but I can tell you about his work, projects and skills.",
+                "I'm Chikki, an AI assistant built by Akash. Ask me about his experience, projects or skills.",
+            ],
+            "te-IN": ["నేను చిక్కీని, ఆకాశ్ AI అసిస్టెంట్‌ని. ఆయన పని, ప్రాజెక్టులు, నైపుణ్యాల గురించి అడగండి."],
+            "hi-IN": ["मैं चिक्की हूँ, आकाश की AI असिस्टेंट। उनके काम, प्रोजेक्ट और स्किल्स के बारे में पूछिए।"],
+        },
+    ),
+    "what_can_you_do": (
+        _pattern(r"what can you do|what do you do|how can you help(?: me)?|how do you work|help|help me|what can i ask(?: you)?|what should i ask(?: you)?|what can u do"),
+        "happy",
+        {
+            "en-IN": [
+                "I can talk about Akash's experience, projects, skills and education, share his resume, or pass a message to him. Just ask, by voice or text.",
+                "Ask me about Akash's work at UBS, his projects like Chikki and ShareInSync, or his skills. I can also send him a message.",
+            ],
+            "te-IN": ["ఆకాశ్ అనుభవం, ప్రాజెక్టులు, నైపుణ్యాల గురించి చెప్పగలను, రెజ్యూమ్ ఇవ్వగలను, ఆయనకు సందేశం కూడా పంపగలను."],
+            "hi-IN": ["मैं आकाश के अनुभव, प्रोजेक्ट और स्किल्स के बारे में बता सकती हूँ, रिज़्यूमे दे सकती हूँ और उन्हें संदेश भी भेज सकती हूँ।"],
+        },
+    ),
+    "praise": (
+        _pattern(r"good job|great job|well done|nice one|awesome|amazing|excellent|wonderful|impressive|you'?re (?:great|good|awesome|amazing|smart)|you are (?:great|good|awesome|amazing|smart)|nice|good|great|cool|perfect|super|wow"),
+        "happy",
+        {
+            "en-IN": [
+                "Thank you, that's kind of you! Anything else you'd like to know about Akash?",
+                "Glad you liked it! Ask me more about his projects or skills.",
+            ],
+            "te-IN": ["ధన్యవాదాలు, చాలా సంతోషం! ఆకాశ్ గురించి ఇంకేమైనా అడగండి."],
+            "hi-IN": ["धन्यवाद, बहुत अच्छा लगा! आकाश के बारे में और कुछ पूछिए।"],
+        },
+    ),
     "hello": (
         _pattern(r"hi|hello|hey|hii+|heya|hey chikki|hello chikki|hi chikki|good morning|good afternoon|good evening|namaste|namaskar|నమస్తే|నమస్కారం|హలో|హాయ్|नमस्ते|नमस्कार|हेलो|हैलो|हाय"),
         "happy",

@@ -78,3 +78,10 @@ def test_how_are_you_is_answered_at_once_but_a_real_question_is_not():
     for text in ("How are you", "how are you doing today?", "hey, how r u", "what's up", "kaise ho"):
         assert quick_reply(text) is not None, text
     assert quick_reply("How are you? tell me about his skills") is None
+
+
+def test_identity_capability_and_praise_are_instant_but_real_questions_are_not():
+    for text in ("who are you", "Are you a bot?", "what can you do", "how can you help me", "good job", "awesome!"):
+        assert quick_reply(text) is not None, text
+    for text in ("who is Akash", "what can he do with LangGraph", "good, tell me about UBS", "what is your experience"):
+        assert quick_reply(text) is None, text
