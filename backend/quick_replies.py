@@ -40,6 +40,19 @@ KINDS = {
             "hi-IN": ["आने के लिए धन्यवाद! आकाश से संपर्क करना हो तो Contact बटन यहीं है। अपना ख्याल रखिए!"],
         },
     ),
+    "how_are_you": (
+        _pattern(r"how are you(?: doing)?(?: today| now| these days)?|how are u|how r u|how'?re you|how do you do|how'?s it going|how is it going|how'?s everything|what'?s up|whats up|sup|are you (?:ok|okay|fine|good|well)|how have you been|kaise ho|kaisi ho|kese ho|ela unnaru|ela unnavu|ela unnaru chikki|ఎలా ఉన్నారు|ఎలా ఉన్నావు|ఎలా ఉన్నారు చిక్కీ|कैसे हो|कैसी हो|आप कैसे हैं|आप कैसी हैं|क्या हाल है"),
+        "happy",
+        {
+            "en-IN": [
+                "I'm doing great, thank you for asking! How about you? Ask me anything about Akash whenever you like.",
+                "Doing wonderful, thanks! And you? I'm ready whenever you want to hear about Akash's work.",
+                "All good here, thank you! How are you? Go ahead and ask me about Akash's projects or skills.",
+            ],
+            "te-IN": ["నేను బాగున్నాను, అడిగినందుకు ధన్యవాదాలు! మీరు ఎలా ఉన్నారు? ఆకాశ్ గురించి ఏమైనా అడగండి."],
+            "hi-IN": ["मैं बहुत अच्छी हूँ, पूछने के लिए धन्यवाद! आप कैसे हैं? आकाश के बारे में कुछ भी पूछिए।"],
+        },
+    ),
     "hello": (
         _pattern(r"hi|hello|hey|hii+|heya|hey chikki|hello chikki|hi chikki|good morning|good afternoon|good evening|namaste|namaskar|నమస్తే|నమస్కారం|హలో|హాయ్|नमस्ते|नमस्कार|हेलो|हैलो|हाय"),
         "happy",

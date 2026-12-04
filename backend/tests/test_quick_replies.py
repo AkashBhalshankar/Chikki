@@ -72,3 +72,9 @@ def test_a_visitor_who_hits_the_daily_ceiling_gets_a_kind_message_with_the_conta
                     break
         last = events[-1]
     assert last["meta"]["kind"] == "daily_limit" and "Contact" in last["reply"]
+
+
+def test_how_are_you_is_answered_at_once_but_a_real_question_is_not():
+    for text in ("How are you", "how are you doing today?", "hey, how r u", "what's up", "kaise ho"):
+        assert quick_reply(text) is not None, text
+    assert quick_reply("How are you? tell me about his skills") is None
