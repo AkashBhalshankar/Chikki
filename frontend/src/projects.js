@@ -40,6 +40,17 @@ export const PROJECTS = [
     match: ["nachitram"],
   },
   {
+    id: "secretsantafest",
+    name: "SecretSantaFest",
+    kind: "Secret Santa generator and team event tools (website and Chrome extension)",
+    summary: "Upload a team list and get a private reveal link for every person. Everything runs in the browser, so the list is never uploaded.",
+    stack: ["Browser-only app", "AES-GCM encrypted links", "Chrome extension"],
+    highlights: ["16 team event tools, in nine languages", "Private reveal links, with no server holding the pairs"],
+    url: "https://secretsantafest.akashavinash364.workers.dev",
+    urlLabel: "Open the website",
+    match: ["secretsantafest", "secret santa"],
+  },
+  {
     id: "request-management",
     name: "Request Management Service",
     kind: "Work project at UBS: enterprise multi-agent platform",

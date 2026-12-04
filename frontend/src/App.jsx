@@ -40,6 +40,7 @@ import { glowFor, reactionForTranscript } from "./expressions.js";
 import RecapModal from "./components/RecapModal.jsx";
 import InterviewModal from "./components/InterviewModal.jsx";
 import { nextStep, roleById } from "./interview.js";
+import { languageForMessage } from "./languageDetect.js";
 import { expressionForTurn, expressionForUserInput } from "./expressions.js";
 import { connectVoiceSocket, downloadResumePdf, fetchGreetingAudio, sendFeedback, sendVisit, sendVoiceMetric, wakeServer } from "./services/api.js";
 
@@ -99,6 +100,15 @@ const WAKE_GREETINGS = {
     "नमस्ते! मैं चिक्की हूँ। आकाश के अनुभव, स्किल्स या प्रोजेक्ट्स के बारे में आप कुछ भी पूछ सकते हैं।",
     "हेलो! मैं चिक्की हूँ। बताइए, आकाश के बारे में क्या जानना है?",
   ],
+};
+
+const NUDGES = {
+  "en-IN": [
+    "Want to hear about Akash's best project?",
+    "You can ask me what Akash has built, or why he'd be a good hire.",
+  ],
+  "te-IN": ["ఆకాశ్ చేసిన ఉత్తమ ప్రాజెక్ట్ గురించి వినాలని ఉందా?"],
+  "hi-IN": ["आकाश का सबसे अच्छा प्रोजेक्ट सुनना चाहेंगे?"],
 };
 
 const EXPRESSION_LABELS = {
@@ -804,14 +814,14 @@ export default function App() {
   }, [serverState, prefetchGreeting]);
 
   // Speaks the greeting once, with the mic muted so she does not hear herself. `after` runs when it ends.
-  const playGreeting = useCallback((after) => {
+  const playGreeting = useCallback((after, fixedLine) => {
     if (greetingBusyRef.current) return;
     greetingBusyRef.current = true;
     const language = currentLangRef.current;
     const cached = greetingCacheRef.current[language];
     const lines = WAKE_GREETINGS[language] || WAKE_GREETINGS["en-IN"];
-    const line = cached?.line || lines[Math.floor(Math.random() * lines.length)];
-    delete greetingCacheRef.current[language];
+    const line = fixedLine || cached?.line || lines[Math.floor(Math.random() * lines.length)];
+    if (!fixedLine) delete greetingCacheRef.current[language];
     let finished = false;
     const finish = () => {
       if (finished) return;
@@ -820,7 +830,7 @@ export default function App() {
       setIsAssistantSpeaking(false);
       setChikkiState("ready");
       window.setTimeout(() => setChikkiState((current) => (current === "ready" ? "listening" : current)), 800);
-      prefetchGreeting(language);
+      if (!fixedLine) prefetchGreeting(language);
       after?.();
     };
     const speakInBrowser = () => {
@@ -839,7 +849,7 @@ export default function App() {
 
     (async () => {
       try {
-        let url = cached?.url;
+        let url = fixedLine ? null : cached?.url;
         if (!url) {
           // Wait for the voice service only briefly, then use the browser voice so she is never silent.
           const { voice, speed } = readSettings();
@@ -860,6 +870,19 @@ export default function App() {
       }
     })();
   }, [prefetchGreeting]);
+
+  // One gentle spoken nudge per visit when nobody has said anything for a while on the voice screen.
+  const nudgedRef = useRef(false);
+  useEffect(() => {
+    if (nudgedRef.current || inputMode !== "voice" || !active || chikkiState !== "listening" || messages.length > 0 || liveTranscript) return undefined;
+    const timer = window.setTimeout(() => {
+      if (nudgedRef.current || audioQueue.isPlaying) return;
+      nudgedRef.current = true;
+      const lines = NUDGES[currentLangRef.current] || NUDGES["en-IN"];
+      playGreeting(undefined, lines[Math.floor(Math.random() * lines.length)]);
+    }, 30000);
+    return () => window.clearTimeout(timer);
+  }, [chikkiState, inputMode, active, messages.length, liveTranscript, playGreeting]);
 
   const handleWake = useCallback(() => {
     stopAudioImmediate();
@@ -951,7 +974,8 @@ export default function App() {
     setFollowUpSuggestions([]);
 
     const voice = inputModeRef.current === "voice";
-    const language = currentLangRef.current;
+    const language = languageForMessage(transcript, currentLangRef.current);
+    if (language !== currentLangRef.current) setCurrentLang(language);
     voiceTurnStartRef.current = voice ? performance.now() : null;
 
     if (!socketRef.current || !socketReadyRef.current) {
@@ -991,7 +1015,8 @@ export default function App() {
     setChatThinking(true);
     buzz(10);
     setFollowUpSuggestions([]);
-    const language = currentLangRef.current;
+    const language = languageForMessage(text, currentLangRef.current);
+    if (language !== currentLangRef.current) setCurrentLang(language);
 
     if (!socketRef.current || !socketReadyRef.current) {
       pendingMessageRef.current = { text, voice: false, language, turnId };
