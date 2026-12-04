@@ -164,26 +164,23 @@ input {
   margin: 0 auto;
   border-radius: 20px;
   border: 1px solid rgba(255, 255, 255, 0.08);
-  background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.12) 0%, rgba(9, 9, 11, 0.6) 70%);
-  transition: all 400ms cubic-bezier(0.16, 1, 0.3, 1);
+  background: rgba(var(--accent-rgb), 0.06);
+  transition: border-color 200ms ease, transform 200ms ease;
 }
 
 .chikki-stage:hover,
 .chikki-stage:focus-visible {
   border-color: rgba(143, 225, 216, 0.45);
-  box-shadow: 0 0 42px -12px rgba(74, 163, 162, 0.32);
   transform: translateY(-3px);
   outline: none;
 }
 
 .chikki-stage.is-speaking {
   border-color: rgba(var(--accent-rgb), 0.4);
-  box-shadow: 0 0 50px -10px rgba(var(--accent-rgb), 0.3);
 }
 
 .chikki-stage.is-listening {
   border-color: rgba(52, 211, 153, 0.3);
-  box-shadow: 0 0 45px -12px rgba(52, 211, 153, 0.2);
 }
 
 /* =========================================
@@ -203,7 +200,7 @@ input {
   font-size: 0.8rem;
   letter-spacing: 0.01em;
   touch-action: manipulation;
-  transition: all 180ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .action-button:hover {
@@ -215,14 +212,13 @@ input {
 
 .primary-action {
   border-color: rgba(var(--accent-rgb), 0.4);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.25) 0%, rgba(var(--accent-rgb-dark), 0.15) 100%);
+  background: rgba(var(--accent-rgb), 0.25);
   color: #e0e7ff;
 }
 
 .primary-action:hover {
   border-color: rgba(var(--accent-rgb), 0.8);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.35) 0%, rgba(var(--accent-rgb-dark), 0.25) 100%);
-  box-shadow: 0 0 20px -5px rgba(var(--accent-rgb), 0.4);
+  background: rgba(var(--accent-rgb), 0.35);
 }
 
 .prompt-button {
@@ -238,7 +234,7 @@ input {
   line-height: 1.35;
   text-align: left;
   touch-action: manipulation;
-  transition: all 180ms ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease, transform 150ms ease;
 }
 
 .prompt-button:hover {
@@ -255,9 +251,7 @@ input {
 /* Soft glass backdrop: faint dot grid over two glows in the accent colour */
 .dot-grid {
   background-image:
-    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    radial-gradient(60rem 32rem at 12% -8%, rgba(var(--skin-rgb, var(--accent-rgb)), 0.16), transparent 62%),
-    radial-gradient(48rem 30rem at 100% 108%, rgba(var(--mood-rgb, var(--accent-rgb)), 0.13), transparent 60%);
+    radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
   background-size: 24px 24px, auto, auto;
   background-repeat: repeat, no-repeat, no-repeat;
   background-position: calc(var(--px, 0) * -6px) calc(var(--py, 0) * -6px), calc(var(--px, 0) * 22px) calc(var(--py, 0) * 14px), calc(var(--px, 0) * -26px) calc(var(--py, 0) * -16px);
@@ -302,7 +296,7 @@ html[data-font="readable"] .answer-card,
 html[data-font="readable"] .user-bubble { line-height: 1.75; }
 
 /* Chikki hops in when a screen appears */
-.chikki-svg { animation: bot-enter 0.8s cubic-bezier(0.34, 1.56, 0.64, 1) backwards; transition: scale 0.3s ease, opacity 0.3s ease; }
+.chikki-svg { animation: bot-enter 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards; transition: scale 0.3s ease, opacity 0.3s ease; }
 @keyframes bot-enter { from { translate: 0 22px; scale: 0.82; opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .chikki-svg { animation: none; } }
 
@@ -355,9 +349,7 @@ html[data-theme="light"] .time-marker::before, html[data-theme="light"] .time-ma
   background: rgba(52, 211, 153, 0.1);
   border: 1px solid rgba(52, 211, 153, 0.2);
   color: #34d399;
-  font-size: 10px;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 11px;
 }
 
 .badge-live::before {
@@ -445,7 +437,7 @@ html[data-theme="light"] .answer-card {
 ========================================= */
 
 .profile-avatar {
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.35), rgba(var(--accent-rgb-dark), 0.2));
+  background: rgba(var(--accent-rgb), 0.35);
 }
 
 /* =========================================
@@ -487,9 +479,7 @@ html[data-theme="light"] body { color: #1f2937; }
 
 html[data-theme="light"] .dot-grid {
   background-image:
-    radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px),
-    radial-gradient(60rem 32rem at 12% -8%, rgba(var(--accent-rgb), 0.12), transparent 62%),
-    radial-gradient(48rem 30rem at 100% 108%, rgba(var(--accent-rgb), 0.08), transparent 60%);
+    radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
 }
 
 html[data-theme="light"] .surface-line {
@@ -504,7 +494,7 @@ html[data-theme="light"] .glass-panel {
 
 html[data-theme="light"] .chikki-stage {
   border-color: rgba(15, 23, 42, 0.12);
-  background: radial-gradient(circle at 50% 50%, rgba(var(--accent-rgb), 0.13) 0%, rgba(255, 255, 255, 0.75) 70%);
+  background: rgba(255, 255, 255, 0.85);
 }
 
 html[data-theme="light"] .action-button {
@@ -519,13 +509,13 @@ html[data-theme="light"] .action-button:hover {
 
 html[data-theme="light"] .primary-action {
   border-color: rgba(var(--accent-rgb), 0.5);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb-dark), 0.1));
+  background: rgba(var(--accent-rgb), 0.2);
   color: var(--accent-800);
 }
 
 html[data-theme="light"] .primary-action:hover {
   color: var(--accent-900);
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.3), rgba(var(--accent-rgb-dark), 0.18));
+  background: rgba(var(--accent-rgb), 0.3);
 }
 
 html[data-theme="light"] .prompt-button {
@@ -542,7 +532,7 @@ html[data-theme="light"] .chikki-scroll { scrollbar-color: rgba(15, 23, 42, 0.25
 html[data-theme="light"] .chikki-scroll::-webkit-scrollbar-thumb { background: rgba(15, 23, 42, 0.22); }
 
 html[data-theme="light"] .profile-avatar {
-  background: linear-gradient(135deg, rgba(var(--accent-rgb), 0.2), rgba(var(--accent-rgb-dark), 0.12));
+  background: rgba(var(--accent-rgb), 0.2);
 }
 
 /* text colours */
@@ -612,15 +602,11 @@ html[data-theme="light"] {
 }
 
 html[data-theme="light"] body {
-  background-image: radial-gradient(1100px 520px at 50% -8%, rgba(var(--accent-rgb), 0.14), transparent 70%);
-  background-repeat: no-repeat;
 }
 
 html[data-theme="light"] .dot-grid {
   background-image:
-    radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px),
-    radial-gradient(60rem 32rem at 12% -8%, rgba(var(--accent-rgb), 0.12), transparent 62%),
-    radial-gradient(48rem 30rem at 100% 108%, rgba(var(--accent-rgb), 0.08), transparent 60%);
+    radial-gradient(rgba(15, 23, 42, 0.07) 1px, transparent 1px);
 }
 
 /* cards: white, crisp edge, soft shadow */
@@ -632,7 +618,7 @@ html[data-theme="light"] .surface-line {
 
 html[data-theme="light"] .chikki-stage {
   border: 1px solid #dde1ee;
-  background: radial-gradient(circle at 50% 45%, rgba(var(--accent-rgb), 0.16) 0%, #ffffff 68%);
+  background: #ffffff;
   box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 12px 32px rgba(15, 23, 42, 0.06);
 }
 
@@ -653,14 +639,14 @@ html[data-theme="light"] .action-button:hover {
 
 /* main buttons: solid indigo so the key actions stand out */
 html[data-theme="light"] .primary-action {
-  background: linear-gradient(135deg, var(--accent-600), var(--accent-500));
+  background: var(--accent-600);
   border-color: var(--accent-700);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(var(--accent-rgb-dark), 0.28);
 }
 
 html[data-theme="light"] .primary-action:hover {
-  background: linear-gradient(135deg, var(--accent-700), var(--accent-600));
+  background: var(--accent-700);
   border-color: var(--accent-800);
   color: #ffffff;
   box-shadow: 0 6px 16px rgba(var(--accent-rgb-dark), 0.34);
@@ -681,7 +667,7 @@ html[data-theme="light"] .prompt-button:hover {
 
 /* conversation */
 html[data-theme="light"] .user-bubble {
-  background: linear-gradient(135deg, var(--accent-600), var(--accent-500));
+  background: var(--accent-600);
   border-color: var(--accent-700);
   color: #ffffff;
   box-shadow: 0 4px 12px rgba(var(--accent-rgb-dark), 0.22);
@@ -818,13 +804,12 @@ html[data-theme="light"] .msg-action:hover { color: var(--accent-700); backgroun
 @media (max-width: 639px) { .chip-extra { display: none; } }
 
 /* loading skeleton shown by index.html until the app starts */
-.boot { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-family: ui-monospace, monospace; color: #8b8fa8; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
-.boot-bot { position: relative; width: 56px; height: 46px; border-radius: 14px; background: linear-gradient(#50505f, #2c2c38); border: 2px solid #7f77dd; display: flex; align-items: center; justify-content: center; gap: 12px; animation: boot-float 2s ease-in-out infinite; box-shadow: 0 0 28px rgba(127, 119, 221, 0.35); }
+.boot { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; font-family: ui-monospace, monospace; color: #8b8fa8; font-size: 12px; }
+.boot-bot { position: relative; width: 56px; height: 46px; border-radius: 14px; background: #3a3a46; border: 2px solid #7f77dd; display: flex; align-items: center; justify-content: center; gap: 12px; }
 .boot-bot i { width: 8px; height: 8px; border-radius: 50%; background: #afa9ec; animation: boot-blink 3s infinite; }
 .boot-bar { position: relative; display: block; width: 150px; height: 3px; border-radius: 3px; background: rgba(127, 119, 221, 0.2); overflow: hidden; }
 .boot-bar i { position: absolute; inset: 0 auto 0 0; width: 40%; border-radius: 3px; background: #7f77dd; animation: boot-slide 1.3s ease-in-out infinite; }
 @keyframes boot-slide { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
-@keyframes boot-float { 50% { transform: translateY(-5px); } }
 @keyframes boot-blink { 0%, 92%, 100% { transform: scaleY(1); } 96% { transform: scaleY(0.1); } }
 @media (prefers-reduced-motion: reduce) { .boot-bot, .boot-bot i, .boot-bar i { animation: none; } }
 
@@ -953,7 +938,7 @@ html[data-theme="light"] .shimmer-line { background-image: linear-gradient(90deg
 @media (prefers-reduced-motion: reduce) { [role="dialog"][aria-modal="true"] > div { animation: none !important; } }
 
 /* the More menu's group titles */
-.more-heading { padding: 8px 12px 4px; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: #71717a; border-top: 1px solid rgba(255, 255, 255, 0.06); }
+.more-heading { padding: 8px 12px 4px; font-size: 11px; color: #71717a; border-top: 1px solid rgba(255, 255, 255, 0.06); }
 .more-menu .more-heading:first-child { border-top: 0; }
 html[data-theme="light"] .more-heading { color: #52525b; border-top-color: rgba(15, 23, 42, 0.1); }
 
