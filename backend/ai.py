@@ -334,7 +334,11 @@ def _prepare_message(message: str, language: str = "en-IN", detail: bool = False
             "code blocks or emojis. " + layout_hint(message)
         )
     else:
-        length_rule = "Keep the spoken reply to at most 2 punchy sentences."
+        length_rule = (
+            "Keep the spoken reply to at most 2 punchy sentences. Sound like a friendly person talking, not a brochure: "
+            "start with the answer itself, with no greeting, no restating the question and no \"I'm Akash's AI assistant\" "
+            "intro, use contractions, and never end with an offer to help."
+        )
     follow_up = ""
     if not voice_mode:
         follow_up = (
