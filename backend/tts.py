@@ -410,9 +410,9 @@ async def probe_tts() -> tuple[bool, str, str]:
 # Keep identical to WAKE_GREETINGS in frontend/src/App.jsx (a test checks this).
 WAKE_GREETINGS = {
     "en-IN": [
-        "Hey there! I'm Chikki. I'm here to help you learn about Akash - what would you like to know?",
-        "Hi! Great to have you here. I'm Chikki, Akash's AI assistant. Ask me anything about him.",
-        "Hey, I'm listening! I'm Chikki - happy to tell you about Akash's experience, skills, or projects.",
+        "Hey there! I'm Chikki. What would you like to know about Akash?",
+        "Hi, good to see you! I'm Chikki. Ask me anything about Akash.",
+        "Hey, I'm listening! Go ahead, ask me about Akash's work or projects.",
     ],
     "te-IN": [
         "నమస్కారం! నేను చిక్కీని. ఆకాశ్ అనుభవం, స్కిల్స్ లేదా ప్రాజెక్ట్‌ల గురించి మీరు నన్ను అడగవచ్చు.",
@@ -420,7 +420,7 @@ WAKE_GREETINGS = {
     ],
     "hi-IN": [
         "नमस्ते! मैं चिक्की हूँ। आकाश के अनुभव, स्किल्स या प्रोजेक्ट्स के बारे में आप कुछ भी पूछ सकते हैं।",
-        "हेलो! मैं चिक्की, आकाश की AI असिस्टेंट। बताइए मैं आपकी क्या मदद कर सकती हूँ?",
+        "हेलो! मैं चिक्की हूँ। बताइए, आकाश के बारे में क्या जानना है?",
     ],
 }
 
