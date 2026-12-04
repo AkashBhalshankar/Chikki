@@ -783,38 +783,92 @@ export default function App() {
     window.speechSynthesis?.cancel();
   }, []);
 
+  // The greeting audio is fetched ahead of time so it plays the instant she is invoked.
+  const greetingCacheRef = useRef({});
+  const greetingBusyRef = useRef(false);
+
+  const prefetchGreeting = useCallback((language) => {
+    if (greetingCacheRef.current[language]) return;
+    const lines = WAKE_GREETINGS[language] || WAKE_GREETINGS["en-IN"];
+    const line = lines[Math.floor(Math.random() * lines.length)];
+    const { voice, speed } = readSettings();
+    const entry = { line, url: null };
+    greetingCacheRef.current[language] = entry;
+    fetchGreetingAudio(line, language, { voice_pref: voice, speed })
+      .then((url) => { entry.url = url; })
+      .catch(() => { delete greetingCacheRef.current[language]; });
+  }, []);
+
+  useEffect(() => {
+    if (serverState === "ready") prefetchGreeting(currentLangRef.current);
+  }, [serverState, prefetchGreeting]);
+
+  // Speaks the greeting once, with the mic muted so she does not hear herself. `after` runs when it ends.
+  const playGreeting = useCallback((after) => {
+    if (greetingBusyRef.current) return;
+    greetingBusyRef.current = true;
+    const language = currentLangRef.current;
+    const cached = greetingCacheRef.current[language];
+    const lines = WAKE_GREETINGS[language] || WAKE_GREETINGS["en-IN"];
+    const line = cached?.line || lines[Math.floor(Math.random() * lines.length)];
+    delete greetingCacheRef.current[language];
+    let finished = false;
+    const finish = () => {
+      if (finished) return;
+      finished = true;
+      greetingBusyRef.current = false;
+      setIsAssistantSpeaking(false);
+      setChikkiState("ready");
+      window.setTimeout(() => setChikkiState((current) => (current === "ready" ? "listening" : current)), 800);
+      prefetchGreeting(language);
+      after?.();
+    };
+    const speakInBrowser = () => {
+      if (finished) return;
+      speakWithBrowser(line, language, {
+        onStart: () => setChikkiState("speaking"),
+        onEnd: finish,
+      });
+    };
+
+    setChikkiState("greet");
+    setIsAssistantSpeaking(true);
+    spokenTextRef.current = line;
+    const safety = window.setTimeout(finish, 12000);
+    const done = () => { window.clearTimeout(safety); finish(); };
+
+    (async () => {
+      try {
+        let url = cached?.url;
+        if (!url) {
+          // Wait for the voice service only briefly, then use the browser voice so she is never silent.
+          const { voice, speed } = readSettings();
+          url = await Promise.race([
+            fetchGreetingAudio(line, language, { voice_pref: voice, speed }),
+            new Promise((_, reject) => window.setTimeout(() => reject(new Error("slow")), 2000)),
+          ]);
+        }
+        if (finished) return;
+        setChikkiState("speaking");
+        const audio = new Audio(url);
+        audio.onended = () => { URL.revokeObjectURL(url); done(); };
+        audio.onerror = () => { window.clearTimeout(safety); speakInBrowser(); };
+        await audio.play();
+      } catch {
+        window.clearTimeout(safety);
+        speakInBrowser();
+      }
+    })();
+  }, [prefetchGreeting]);
+
   const handleWake = useCallback(() => {
     stopAudioImmediate();
     unlockAudioContext();
     setInputMode("voice");
     setActive(true);
     setChikkiState("wake");
-
-    setTimeout(async () => {
-      setChikkiState("greet");
-      const greetingsList = WAKE_GREETINGS[currentLangRef.current] || WAKE_GREETINGS["en-IN"];
-      const greeting = greetingsList[Math.floor(Math.random() * greetingsList.length)];
-
-      try {
-        const audioUrl = await fetchGreetingAudio(greeting, currentLangRef.current, { voice_pref: readSettings().voice, speed: readSettings().speed });
-        setChikkiState("speaking");
-
-        const audio = new Audio(audioUrl);
-        audio.onended = () => {
-          URL.revokeObjectURL(audioUrl);
-          setChikkiState("ready");
-          window.setTimeout(() => setChikkiState((current) => (current === "ready" ? "listening" : current)), 1200);
-        };
-        await audio.play();
-      } catch {
-        // Backend TTS failed - speak the greeting with the browser voice instead.
-        speakWithBrowser(greeting, currentLangRef.current, {
-          onStart: () => setChikkiState("speaking"),
-          onEnd: () => setChikkiState("listening"),
-        });
-      }
-    }, 250);
-  }, [stopAudioImmediate]);
+    playGreeting();
+  }, [stopAudioImmediate, playGreeting]);
 
   // Returns true when the visitor interrupted Chikki.
   const handleInterimSpeech = useCallback((interimText, whileSpeaking = false) => {
@@ -1132,9 +1186,10 @@ export default function App() {
       setInputMode("voice");
       setActive(true);
     });
-    setChikkiState("listening");
+    setChikkiState("greet");
     startListening?.();
-  }, [startListening, stopAudioImmediate]);
+    playGreeting();
+  }, [startListening, stopAudioImmediate, playGreeting]);
 
   // One button for noisy rooms and phones: interrupt Chikki, start listening, or send right now.
   const handleTapToTalk = useCallback(() => {
